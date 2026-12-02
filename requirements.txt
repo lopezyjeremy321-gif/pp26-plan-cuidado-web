@@ -1,0 +1,2 @@
+playwright>=1.47
+axe-playwright-python>=0.1.4

@@ -1,0 +1,438 @@
+{
+ "fecha": "2026-12-02",
+ "restauracion": {
+  "copia": "20261202-134429-prod-diaria",
+  "minutos": 1.17,
+  "comprobaciones": {
+   "responde_200": true,
+   "titulo": true,
+   "pagina_servicios": true,
+   "mismas_paginas": true,
+   "mismas_entradas": true,
+   "integridad_sha256": true
+  },
+  "exito": true
+ },
+ "actualizacion_fallo_staging": {
+  "inicio": "2026-12-02T13:47:35",
+  "simular_fallo": "staging",
+  "copia_previa": "20261202-134735-prod-antes-de-actualizar",
+  "staging_cambios": [
+   {
+    "plugin": "akismet",
+    "de": "5.5",
+    "a": "5.7.2"
+   },
+   {
+    "plugin": "classic-editor",
+    "de": "1.6.3",
+    "a": "1.7.0"
+   }
+  ],
+  "staging_humo": {
+   "ok": false,
+   "fallos": [
+    "/: HTTP 500",
+    "/servicios/: HTTP 500",
+    "/citas/: HTTP 500",
+    "/contacto/: HTTP 500"
+   ]
+  },
+  "resultado": "bloqueado_en_staging",
+  "prod_intacto": true
+ },
+ "actualizacion_fallo_prod": {
+  "inicio": "2026-12-02T13:53:01",
+  "simular_fallo": "prod",
+  "copia_previa": "20261202-135301-prod-antes-de-actualizar",
+  "staging_cambios": [
+   {
+    "plugin": "akismet",
+    "de": "5.5",
+    "a": "5.7.2"
+   },
+   {
+    "plugin": "classic-editor",
+    "de": "1.6.3",
+    "a": "1.7.0"
+   }
+  ],
+  "staging_humo": {
+   "ok": true,
+   "fallos": []
+  },
+  "copia_prod": "20261202-135707-prod-antes-de-produccion",
+  "prod_cambios": [
+   {
+    "plugin": "akismet",
+    "de": "5.5",
+    "a": "5.7.2"
+   },
+   {
+    "plugin": "classic-editor",
+    "de": "1.6.3",
+    "a": "1.7.0"
+   }
+  ],
+  "prod_humo": {
+   "ok": false,
+   "fallos": [
+    "/: HTTP 500",
+    "/servicios/: HTTP 500",
+    "/citas/: HTTP 500",
+    "/contacto/: HTTP 500"
+   ]
+  },
+  "vuelta_atras_s": 63.0,
+  "prod_humo_tras_vuelta_atras": {
+   "ok": true,
+   "fallos": []
+  },
+  "plugins_tras_vuelta_atras": {
+   "akismet": "5.5",
+   "classic-editor": "1.6.3",
+   "hello": "1.7.2"
+  },
+  "resultado": "vuelta_atras"
+ },
+ "actualizacion_normal": {
+  "inicio": "2026-12-02T14:02:46",
+  "simular_fallo": null,
+  "copia_previa": "20261202-140246-prod-antes-de-actualizar",
+  "staging_cambios": [
+   {
+    "plugin": "akismet",
+    "de": "5.5",
+    "a": "5.7.2"
+   },
+   {
+    "plugin": "classic-editor",
+    "de": "1.6.3",
+    "a": "1.7.0"
+   }
+  ],
+  "staging_humo": {
+   "ok": true,
+   "fallos": []
+  },
+  "copia_prod": "20261202-140751-prod-antes-de-produccion",
+  "prod_cambios": [
+   {
+    "plugin": "akismet",
+    "de": "5.5",
+    "a": "5.7.2"
+   },
+   {
+    "plugin": "classic-editor",
+    "de": "1.6.3",
+    "a": "1.7.0"
+   }
+  ],
+  "prod_humo": {
+   "ok": true,
+   "fallos": []
+  },
+  "resultado": "actualizado"
+ },
+ "plugins_finales": [
+  {
+   "name": "akismet",
+   "version": "5.7.2"
+  },
+  {
+   "name": "classic-editor",
+   "version": "1.7.0"
+  },
+  {
+   "name": "hello",
+   "version": "1.7.2"
+  }
+ ],
+ "sitios": [
+  {
+   "nombre": "Clínica Veterinaria Sosúa (demo)",
+   "url": "http://localhost:8081",
+   "fecha": "2026-12-02",
+   "disponibilidad": {
+    "url": "http://localhost:8081",
+    "estado": 200,
+    "ms": 5424,
+    "ok": true
+   },
+   "tls": null,
+   "seguridad": {
+    "url": "http://localhost:8081",
+    "cabeceras_que_faltan": [
+     "CSP",
+     "X-Content-Type-Options",
+     "Referrer-Policy",
+     "Permissions-Policy",
+     "X-Frame-Options / frame-ancestors"
+    ],
+    "archivos_expuestos": [
+     "/readme.html",
+     "/xmlrpc.php"
+    ],
+    "lista_de_usuarios_publica": true,
+    "version_anunciada": "6.8.13",
+    "ultima_version": "7.1.5",
+    "desactualizado": true
+   },
+   "dmarc": {
+    "dominio": "clinicasosua-demo.test",
+    "politica": null,
+    "nota": "dominio de prueba: no aplica"
+   },
+   "accesibilidad": {
+    "paginas": {
+     "http://localhost:8081/": [
+      {
+       "id": "list",
+       "impacto": "serious",
+       "nodos": 1,
+       "ayuda": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+      }
+     ],
+     "http://localhost:8081/servicios/": [
+      {
+       "id": "list",
+       "impacto": "serious",
+       "nodos": 1,
+       "ayuda": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+      }
+     ],
+     "http://localhost:8081/contacto/": [
+      {
+       "id": "list",
+       "impacto": "serious",
+       "nodos": 1,
+       "ayuda": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+      }
+     ]
+    },
+    "nodos_por_impacto": {
+     "critical": 0,
+     "serious": 3,
+     "moderate": 0,
+     "minor": 0
+    },
+    "total_nodos": 3
+   },
+   "restauracion": {
+    "copia": "20261202-134429-prod-diaria",
+    "minutos": 1.17,
+    "comprobaciones": {
+     "responde_200": true,
+     "titulo": true,
+     "pagina_servicios": true,
+     "mismas_paginas": true,
+     "mismas_entradas": true,
+     "integridad_sha256": true
+    },
+    "exito": true
+   },
+   "actualizaciones": [
+    {
+     "inicio": "2026-12-02T13:47:35",
+     "simular_fallo": "staging",
+     "copia_previa": "20261202-134735-prod-antes-de-actualizar",
+     "staging_cambios": [
+      {
+       "plugin": "akismet",
+       "de": "5.5",
+       "a": "5.7.2"
+      },
+      {
+       "plugin": "classic-editor",
+       "de": "1.6.3",
+       "a": "1.7.0"
+      }
+     ],
+     "staging_humo": {
+      "ok": false,
+      "fallos": [
+       "/: HTTP 500",
+       "/servicios/: HTTP 500",
+       "/citas/: HTTP 500",
+       "/contacto/: HTTP 500"
+      ]
+     },
+     "resultado": "bloqueado_en_staging",
+     "prod_intacto": true
+    },
+    {
+     "inicio": "2026-12-02T13:53:01",
+     "simular_fallo": "prod",
+     "copia_previa": "20261202-135301-prod-antes-de-actualizar",
+     "staging_cambios": [
+      {
+       "plugin": "akismet",
+       "de": "5.5",
+       "a": "5.7.2"
+      },
+      {
+       "plugin": "classic-editor",
+       "de": "1.6.3",
+       "a": "1.7.0"
+      }
+     ],
+     "staging_humo": {
+      "ok": true,
+      "fallos": []
+     },
+     "copia_prod": "20261202-135707-prod-antes-de-produccion",
+     "prod_cambios": [
+      {
+       "plugin": "akismet",
+       "de": "5.5",
+       "a": "5.7.2"
+      },
+      {
+       "plugin": "classic-editor",
+       "de": "1.6.3",
+       "a": "1.7.0"
+      }
+     ],
+     "prod_humo": {
+      "ok": false,
+      "fallos": [
+       "/: HTTP 500",
+       "/servicios/: HTTP 500",
+       "/citas/: HTTP 500",
+       "/contacto/: HTTP 500"
+      ]
+     },
+     "vuelta_atras_s": 63.0,
+     "prod_humo_tras_vuelta_atras": {
+      "ok": true,
+      "fallos": []
+     },
+     "plugins_tras_vuelta_atras": {
+      "akismet": "5.5",
+      "classic-editor": "1.6.3",
+      "hello": "1.7.2"
+     },
+     "resultado": "vuelta_atras"
+    },
+    {
+     "inicio": "2026-12-02T14:02:46",
+     "simular_fallo": null,
+     "copia_previa": "20261202-140246-prod-antes-de-actualizar",
+     "staging_cambios": [
+      {
+       "plugin": "akismet",
+       "de": "5.5",
+       "a": "5.7.2"
+      },
+      {
+       "plugin": "classic-editor",
+       "de": "1.6.3",
+       "a": "1.7.0"
+      }
+     ],
+     "staging_humo": {
+      "ok": true,
+      "fallos": []
+     },
+     "copia_prod": "20261202-140751-prod-antes-de-produccion",
+     "prod_cambios": [
+      {
+       "plugin": "akismet",
+       "de": "5.5",
+       "a": "5.7.2"
+      },
+      {
+       "plugin": "classic-editor",
+       "de": "1.6.3",
+       "a": "1.7.0"
+      }
+     ],
+     "prod_humo": {
+      "ok": true,
+      "fallos": []
+     },
+     "resultado": "actualizado"
+    }
+   ],
+   "siguientes": {
+    "es": [
+     "Añadir las cabeceras de seguridad que faltan en el servidor web.",
+     "Bloquear readme.html, xmlrpc.php y el listado público de usuarios.",
+     "Corregir los problemas de accesibilidad graves del tema."
+    ],
+    "en": [
+     "Add the missing security headers on the web server.",
+     "Block readme.html, xmlrpc.php and the public user list.",
+     "Fix the theme's serious accessibility issues."
+    ]
+   }
+  },
+  {
+   "nombre": "studio.jeiperdservices.com (sitio propio)",
+   "url": "https://studio.jeiperdservices.com/",
+   "fecha": "2026-12-02",
+   "disponibilidad": {
+    "url": "https://studio.jeiperdservices.com/",
+    "estado": 200,
+    "ms": 384,
+    "ok": true
+   },
+   "tls": {
+    "dominio": "jeiperdservices.com",
+    "dias_restantes": 66,
+    "ok": true
+   },
+   "seguridad": {
+    "url": "https://studio.jeiperdservices.com/",
+    "cabeceras_que_faltan": [
+     "CSP",
+     "X-Content-Type-Options",
+     "Referrer-Policy",
+     "Permissions-Policy",
+     "X-Frame-Options / frame-ancestors"
+    ],
+    "archivos_expuestos": []
+   },
+   "dmarc": {
+    "dominio": "jeiperdservices.com",
+    "politica": "quarantine",
+    "ok": true
+   },
+   "accesibilidad": {
+    "paginas": {
+     "https://studio.jeiperdservices.com/": [
+      {
+       "id": "color-contrast",
+       "impacto": "serious",
+       "nodos": 1,
+       "ayuda": "Elements must meet minimum color contrast ratio thresholds"
+      }
+     ]
+    },
+    "nodos_por_impacto": {
+     "critical": 0,
+     "serious": 1,
+     "moderate": 0,
+     "minor": 0
+    },
+    "total_nodos": 1
+   },
+   "siguientes": {
+    "es": [
+     "Mantener la vigilancia mensual; sin acciones urgentes."
+    ],
+    "en": [
+     "Keep the monthly watch; no urgent actions."
+    ]
+   }
+  }
+ ],
+ "criterios": {
+  "restauracion_probada": true,
+  "fallo_en_staging_no_toca_produccion": true,
+  "actualizacion_con_vuelta_atras_probada": true,
+  "actualizacion_normal_aplicada": true,
+  "informes_generados": true,
+  "panel_generado": true
+ }
+}

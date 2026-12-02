@@ -1,0 +1,8 @@
+.env
+sitios/
+respaldos/
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+verificacion/*.log

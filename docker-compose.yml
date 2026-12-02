@@ -1,0 +1,43 @@
+# Dos copias del sitio demo «Clínica Veterinaria Sosúa (demo)»: producción (8081) y staging (8082), cada una con su base de datos.
+# Las contraseñas salen de .env (lo crea scripts/preparar.py con valores aleatorios; .env no va a git).
+name: pp26
+services:
+  db_prod:
+    image: mariadb:11.4
+    environment: {MARIADB_DATABASE: wp, MARIADB_USER: wp, MARIADB_PASSWORD: "${DB_PASS}", MARIADB_ROOT_PASSWORD: "${DB_ROOT}"}
+    volumes: [db_prod:/var/lib/mysql]
+    healthcheck: {test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 5s, retries: 30}
+  wp_prod:
+    image: wordpress:6.8-php8.3-apache
+    depends_on: {db_prod: {condition: service_healthy}}
+    environment: {WORDPRESS_DB_HOST: db_prod, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: "${DB_PASS}", WORDPRESS_DB_NAME: wp}
+    volumes: ["./sitios/prod:/var/www/html"]
+    ports: ["127.0.0.1:8081:80"]
+  db_staging:
+    image: mariadb:11.4
+    environment: {MARIADB_DATABASE: wp, MARIADB_USER: wp, MARIADB_PASSWORD: "${DB_PASS}", MARIADB_ROOT_PASSWORD: "${DB_ROOT}"}
+    volumes: [db_staging:/var/lib/mysql]
+    healthcheck: {test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 5s, retries: 30}
+  wp_staging:
+    image: wordpress:6.8-php8.3-apache
+    depends_on: {db_staging: {condition: service_healthy}}
+    environment: {WORDPRESS_DB_HOST: db_staging, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: "${DB_PASS}", WORDPRESS_DB_NAME: wp}
+    volumes: ["./sitios/staging:/var/www/html"]
+    ports: ["127.0.0.1:8082:80"]
+  cli_prod:
+    image: wordpress:cli-php8.3
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [db_prod]
+    environment: {WORDPRESS_DB_HOST: db_prod, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: "${DB_PASS}", WORDPRESS_DB_NAME: wp, HOME: /tmp}
+    volumes: ["./sitios/prod:/var/www/html", "./respaldos:/respaldos"]
+  cli_staging:
+    image: wordpress:cli-php8.3
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [db_staging]
+    environment: {WORDPRESS_DB_HOST: db_staging, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: "${DB_PASS}", WORDPRESS_DB_NAME: wp, HOME: /tmp}
+    volumes: ["./sitios/staging:/var/www/html", "./respaldos:/respaldos"]
+volumes:
+  db_prod:
+  db_staging:

@@ -1,0 +1,19 @@
+{
+ "axe": {
+  "/ light": [],
+  "/es/ light": [],
+  "/ dark": [],
+  "/es/ dark": []
+ },
+ "movil_sin_scroll_horizontal /": true,
+ "movil_sin_scroll_horizontal /es/": true,
+ "archivos": {
+  "/informe-demo-es.pdf": true,
+  "/informe-demo-en.pdf": true,
+  "/panel.html": true,
+  "/panel.png": true,
+  "/demo.mp4": true,
+  "/demo-es.vtt": true
+ },
+ "axe_total": 0
+}
