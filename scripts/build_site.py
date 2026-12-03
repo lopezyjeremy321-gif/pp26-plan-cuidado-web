@@ -70,6 +70,16 @@ def page(lang: str, r: dict) -> str:
 </main><footer class="wrap"><p>{t["foot"]} · <a href="{REPO}">GitHub</a></p></footer></body></html>"""
 
 
+
+def _panel_sin_inline(origen, destino, css, href):
+    """Copia el panel moviendo su <style> a un .css: la CSP del sitio (style-src 'self') bloquea estilos en línea."""
+    import re as _re
+    html = origen.read_text(encoding="utf-8")
+    bloques = _re.findall(r"<style[^>]*>(.*?)</style>", html, _re.S)
+    css.write_text("\n".join(bloques), encoding="utf-8")
+    html = _re.sub(r"<style[^>]*>.*?</style>", "", html, flags=_re.S).replace("</head>", f'<link rel="stylesheet" href="{href}"></head>', 1)
+    destino.write_text(html, encoding="utf-8")
+
 def main():
     r = json.loads((ROOT / "verificacion" / "resultados.json").read_text(encoding="utf-8"))
     if SITE.exists():
@@ -78,9 +88,11 @@ def main():
     for f in ("site.css", "favicon.svg", "vercel.json", "demo.mp4", "demo-en.vtt", "demo-es.vtt"):
         if (ROOT / "web" / f).exists():
             shutil.copy(ROOT / "web" / f, SITE / f)
+    if (ROOT / "web" / "fonts").exists():  # las fuentes que pide site.css (antes daban 404)
+        shutil.copytree(ROOT / "web" / "fonts", SITE / "fonts")
     for l in ("es", "en"):
         shutil.copy(ROOT / "informes" / f"informe-demo-{l}.pdf", SITE / f"informe-demo-{l}.pdf")
-    shutil.copy(ROOT / "panel" / "index.html", SITE / "panel.html")
+    _panel_sin_inline(ROOT / "panel" / "index.html", SITE / "panel.html", SITE / "panel.css", "/panel.css")
     if (ROOT / "docs" / "capturas" / "panel.png").exists():
         shutil.copy(ROOT / "docs" / "capturas" / "panel.png", SITE / "panel.png")
     (SITE / "index.html").write_text(page("en", r), encoding="utf-8")
