@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pp26-plan-cuidado-web.vercel.app/sitemap.xml

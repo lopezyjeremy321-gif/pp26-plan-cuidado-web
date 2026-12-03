@@ -85,8 +85,13 @@ def main():
         shutil.copy(ROOT / "docs" / "capturas" / "panel.png", SITE / "panel.png")
     (SITE / "index.html").write_text(page("en", r), encoding="utf-8")
     (SITE / "es" / "index.html").write_text(page("es", r), encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
+    (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                      f"<url><loc>{URL}/</loc></url><url><loc>{URL}/es/</loc></url></urlset>\n", encoding="utf-8")
     print("site/ listo:", sum(1 for _ in SITE.rglob("*") if _.is_file()), "archivos")
 
 
 if __name__ == "__main__":
     main()
+    import seo  # SEO: og/twitter/JSON-LD que falten (scripts/seo.py)
+    print("SEO completado en", seo.completar(ROOT), "páginas")

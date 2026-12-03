@@ -1,0 +1,14 @@
+{
+  "/panel.html": {
+    "title": "Panel multi-sitio de mantenimiento WordPress (demo)",
+    "description": "Panel de demostración del plan de cuidado web: disponibilidad, TLS, prueba de restauración, actualizaciones, axe, seguridad pasiva y DMARC por sitio."
+  },
+  "/": {
+    "title": "WordPress care plan automation, tested: case study",
+    "description": "Case study: a demo WordPress in Docker runs a monthly cycle of backup and restore test, staged updates with automatic rollback and a PDF report."
+  },
+  "/es/": {
+    "title": "Mantenimiento de WordPress automatizado: caso de estudio",
+    "description": "Caso de estudio: un WordPress demo en Docker ejecuta cada mes copia con prueba de restauración, actualizaciones con vuelta atrás y un informe PDF."
+  }
+}
