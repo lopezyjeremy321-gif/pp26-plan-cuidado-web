@@ -1,0 +1,22 @@
+{
+ "nodos": [
+  {
+   "@type": "Service",
+   "name": "WordPress care plan automation, tested",
+   "description": "Case study: a demo WordPress in Docker runs a monthly backup and restore test, staged updates with automatic rollback and a PDF report. See the plan.",
+   "url": "https://pp26-plan-cuidado-web.vercel.app/",
+   "serviceType": "WordPress care plan automation, tested",
+   "areaServed": "Remote"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "WordPress care plan automation, tested (demo code)",
+   "codeRepository": "https://github.com/lopezyjeremy321-gif/pp26-plan-cuidado-web",
+   "url": "https://pp26-plan-cuidado-web.vercel.app/",
+   "description": "Public source code of the demo shown on this page."
+  }
+ ],
+ "rutas": [
+  "/"
+ ]
+}
