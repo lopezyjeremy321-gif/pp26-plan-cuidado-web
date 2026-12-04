@@ -1,14 +1,14 @@
 {
   "/panel.html": {
-    "title": "Panel multi-sitio de mantenimiento WordPress (demo)",
+    "title": "Panel multi-sitio de mantenimiento WordPress | Jeiperd",
     "description": "Panel de demostración del plan de cuidado web: disponibilidad, TLS, prueba de restauración, actualizaciones, axe, seguridad pasiva y DMARC por sitio."
   },
   "/": {
-    "title": "WordPress care plan automation, tested: case study",
-    "description": "Case study: a demo WordPress in Docker runs a monthly cycle of backup and restore test, staged updates with automatic rollback and a PDF report."
+    "title": "WordPress care plan automation, tested | Jeiperd",
+    "description": "Case study: a demo WordPress in Docker runs a monthly backup and restore test, staged updates with automatic rollback and a PDF report. See the plan."
   },
   "/es/": {
-    "title": "Mantenimiento de WordPress automatizado: caso de estudio",
-    "description": "Caso de estudio: un WordPress demo en Docker ejecuta cada mes copia con prueba de restauración, actualizaciones con vuelta atrás y un informe PDF."
+    "title": "Mantenimiento de WordPress automatizado | Jeiperd",
+    "description": "Caso: un WordPress demo en Docker ejecuta cada mes copia con prueba de restauración, actualizaciones con vuelta atrás e informe PDF. Mira el plan."
   }
 }

@@ -17,7 +17,7 @@ E = html.escape
 
 T = {
     "en": {"path": "/", "other": "/es/", "ol": "Español", "title": "Website care plan, automated and tested · case study",
-           "skip": "Skip to content", "tag": "PP26 · care plan", "h1": "Backups that restore. Updates that roll back. Proved on a real WordPress.",
+           "skip": "Skip to content", "tag": "Website care plan", "cta": "See the care plan service", "h1": "WordPress care plan automation, tested: backups that restore and updates that roll back",
            "hero": "A demo WordPress site, “Clínica Veterinaria Sosúa (demo)”, runs in Docker as production and staging. One script runs the whole monthly cycle: backup and restore test, three update scenarios (one that breaks staging, one that breaks production, one normal), passive checks, a monthly report and a multi-site dashboard. Everything below comes from the last run.",
            "res_h": "Results of the last run", "cols": ["Check", "Result"],
            "filas": {"restauracion_probada": "Backup restored in staging and checked (title, pages, posts, SHA-256)", "fallo_en_staging_no_toca_produccion": "Update breaks staging → production untouched",
@@ -29,7 +29,7 @@ T = {
            "n9": "The business built on this: website care plan (N9)", "lim_h": "Limits", "lim": ["Local demo: backups go to a host folder outside the containers; for clients, encrypted off-site storage.", "The broken update is simulated with a must-use plugin that calls a missing function, like a plugin that fatals after updating.", "Passive checks only, on sites with authorization; no intrusion tests."],
            "foot": "Jeremy López · Jeiperd Solutions · MIT License"},
     "es": {"path": "/es/", "other": "/", "ol": "English", "title": "Plan de cuidado web automatizado y probado · caso de estudio",
-           "skip": "Saltar al contenido", "tag": "PP26 · plan de cuidado", "h1": "Copias que se restauran. Actualizaciones que vuelven atrás. Probado en un WordPress real.",
+           "skip": "Saltar al contenido", "tag": "Plan de cuidado web", "cta": "Ver el plan de cuidado web", "h1": "Mantenimiento de WordPress automatizado y probado: copias que se restauran y actualizaciones que vuelven atrás",
            "hero": "Un WordPress de demostración, «Clínica Veterinaria Sosúa (demo)», corre en Docker como producción y staging. Un solo script ejecuta el ciclo mensual completo: copia y prueba de restauración, tres escenarios de actualización (uno que rompe staging, uno que rompe producción y uno normal), revisiones pasivas, informe mensual y panel multi-sitio. Todo lo de abajo sale de la última ejecución.",
            "res_h": "Resultados de la última ejecución", "cols": ["Comprobación", "Resultado"],
            "filas": {"restauracion_probada": "Copia restaurada en staging y comprobada (título, páginas, entradas, SHA-256)", "fallo_en_staging_no_toca_produccion": "Actualización que rompe staging → producción intacta",
@@ -59,7 +59,7 @@ def page(lang: str, r: dict) -> str:
 <meta name="description" content="{E(t["hero"][:150])}"><link rel="canonical" href="{URL}{t["path"]}"><link rel="alternate" hreflang="en" href="{URL}/"><link rel="alternate" hreflang="es" href="{URL}/es/">
 <meta property="og:image" content="{URL}/panel.png"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head>
 <body><a class="skip" href="#main">{t["skip"]}</a><header class="hallmark"><div class="bar"><span class="tag">{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
-<div class="hero"><h1>{E(t["h1"])}</h1><p>{E(t["hero"])}</p></div></header>
+<div class="hero"><h1>{E(t["h1"])}</h1><p>{E(t["hero"])}</p><p><a class="cta" href="{N9}{"/es/plan-de-cuidado/" if es else "/care-plan/"}">{t["cta"]}</a></p></div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-r"><h2 id="h-r">{t["res_h"]}</h2><div class="tabla"><table><thead><tr>{"".join(f'<th scope="col">{c}</th>' for c in t["cols"])}</tr></thead><tbody>{filas}</tbody></table></div>
 <h3>{t["det_h"]}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in det)}</ul></section>

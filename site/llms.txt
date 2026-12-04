@@ -1,10 +1,10 @@
-# WordPress care plan automation, tested: case study
+# WordPress care plan automation, tested
 
-> Case study: a demo WordPress in Docker runs a monthly cycle of backup and restore test, staged updates with automatic rollback and a PDF report.
+> Case study: a demo WordPress in Docker runs a monthly backup and restore test, staged updates with automatic rollback and a PDF report. See the plan.
 
 ## Pages
-- [WordPress care plan automation, tested: case study](https://pp26-plan-cuidado-web.vercel.app/): Case study: a demo WordPress in Docker runs a monthly cycle of backup and restore test, staged updates with automatic rollback and a PDF report.
-- [Mantenimiento de WordPress automatizado: caso de estudio](https://pp26-plan-cuidado-web.vercel.app/es/): Caso de estudio: un WordPress demo en Docker ejecuta cada mes copia con prueba de restauración, actualizaciones con vuelta atrás y un informe PDF.
+- [WordPress care plan automation, tested | Jeiperd](https://pp26-plan-cuidado-web.vercel.app/): Case study: a demo WordPress in Docker runs a monthly backup and restore test, staged updates with automatic rollback and a PDF report. See the plan.
+- [Mantenimiento de WordPress automatizado | Jeiperd](https://pp26-plan-cuidado-web.vercel.app/es/): Caso: un WordPress demo en Docker ejecuta cada mes copia con prueba de restauración, actualizaciones con vuelta atrás e informe PDF. Mira el plan.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

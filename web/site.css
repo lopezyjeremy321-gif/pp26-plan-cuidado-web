@@ -34,7 +34,7 @@ a{color:var(--link)}h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:700;li
 .plan .precio{margin:0 0 8px;color:var(--muted)}.plan .precio b{font:700 2rem Bitter,serif;color:var(--text)}.plan ul{padding-left:20px;margin:0}
 .pasos{padding-left:22px}.pasos li{margin-bottom:8px;max-width:75ch}
 .no{list-style:none;padding:0}.no li{padding-left:28px;position:relative;margin:8px 0;max-width:75ch}.no li::before{content:"✕";position:absolute;left:4px;color:var(--danger);font-weight:700}
-.aviso{border-left:4px solid var(--accent);background:var(--surface);padding:10px 14px;max-width:75ch}
+.aviso{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 14px;max-width:75ch}
 details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
 .descargas{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.descargas a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none}
 figure{margin:0}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--muted);font-size:.92rem;margin-top:6px}
