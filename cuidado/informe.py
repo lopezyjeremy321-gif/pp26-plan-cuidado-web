@@ -77,8 +77,8 @@ def panel(sitios: list[dict]) -> str:
         return "<tr>" + "".join(f"<td>{E(str(c))}</td>" for c in celdas) + "</tr>"
     cab = ["Sitio", "Disponibilidad", "TLS", "Restauración", "Actualizaciones", "axe crít./graves/total", "Seguridad pasiva", "DMARC"]
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel multi-sitio · plan de cuidado</title>'
-            f'<style>body{{font:15px/1.5 system-ui,sans-serif;margin:24px;color:#1c2321;background:#f4f6f5}}table{{border-collapse:collapse;width:100%;background:#fff}}td,th{{border:1px solid #cfd8d4;padding:6px 9px;text-align:left}}th{{background:#e6ece9}}</style></head>'
-            f'<body><h1>Panel multi-sitio</h1><table><thead><tr>{"".join(f"<th>{c}</th>" for c in cab)}</tr></thead><tbody>{"".join(fila(r) for r in sitios)}</tbody></table></body></html>')
+            f'<style>body{{font:15px/1.5 system-ui,sans-serif;margin:24px;color:#1c2321;background:#f4f6f5}}table{{border-collapse:collapse;width:100%;background:#fff}}td,th{{border:1px solid #cfd8d4;padding:6px 9px;text-align:left}}th{{background:#e6ece9}}.tabla{{overflow-x:auto;max-width:100%}}.tabla:focus-visible{{outline:2px solid #1c2321;outline-offset:2px}}@media (max-width:600px){{body{{margin:12px}}}}</style></head>'
+            f'<body><main><h1>Panel multi-sitio</h1><div class="tabla" tabindex="0" role="region" aria-label="Panel multi-sitio"><table><thead><tr>{"".join(f"<th>{c}</th>" for c in cab)}</tr></thead><tbody>{"".join(fila(r) for r in sitios)}</tbody></table></div></main></body></html>')
 
 
 def pdf(html_text: str, destino: Path):
